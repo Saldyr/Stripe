@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Paiement annulé</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Black+Ops+One&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #080808;
+      color: #ddd;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background: repeating-linear-gradient(
+        0deg, transparent, transparent 2px,
+        rgba(0,0,0,0.06) 2px, rgba(0,0,0,0.06) 4px
+      );
+      pointer-events: none;
+      z-index: 9999;
+    }
+
+    .glow-circle {
+      width: 140px; height: 140px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #cc223322 0%, transparent 70%);
+      border: 1px solid #cc223344;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3.5rem;
+      margin-bottom: 32px;
+      animation: glowPulse 2s ease-in-out infinite;
+    }
+
+    @keyframes glowPulse {
+      0%, 100% { box-shadow: 0 0 20px #cc223322; }
+      50% { box-shadow: 0 0 60px #cc223344; }
+    }
+
+    h1 {
+      font-family: 'Black Ops One', cursive;
+      font-size: 2rem;
+      letter-spacing: 4px;
+      color: #cc2233;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+      text-shadow: 0 0 20px rgba(204,34,51,0.4);
+    }
+
+    p {
+      font-size: 0.85rem;
+      letter-spacing: 2px;
+      color: #444;
+      text-transform: uppercase;
+      margin-bottom: 40px;
+    }
+
+    a {
+      padding: 12px 28px;
+      border: 1px solid #cc2233;
+      border-radius: 4px;
+      color: #cc2233;
+      text-decoration: none;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    a:hover { background: #cc2233; color: #000; }
+  </style>
+</head>
+<body>
+
+<div class="glow-circle">✕</div>
+<h1>Paiement annulé</h1>
+<p>Transaction interrompue — Aucun prélèvement effectué</p>
+<a href="index.html">← Retour au marché</a>
+
+</body>
+</html>

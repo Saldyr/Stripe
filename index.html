@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>BLACK MARKET INC.</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Black+Ops+One&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --red: #cc2233;
+      --yellow: #e6b800;
+      --green: #00cc66;
+      --dark: #080808;
+      --card: #111113;
+      --border: #222228;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--dark);
+      color: #ddd;
+      min-height: 100vh;
+      overflow-x: hidden;
+      font-size: 14px;
+    }
+
+    /* Scanline overlay */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background: repeating-linear-gradient(
+        0deg, transparent, transparent 2px,
+        rgba(0,0,0,0.06) 2px, rgba(0,0,0,0.06) 4px
+      );
+      pointer-events: none;
+      z-index: 9999;
+    }
+
+    /* ── HEADER ── */
+    header {
+      position: relative;
+      padding: 0 40px;
+      height: 80px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid #1a1a1a;
+      background: #0a0a0a;
+    }
+
+    header::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, var(--red), var(--yellow), var(--green), var(--red));
+      background-size: 300% 100%;
+      animation: gradientShift 4s linear infinite;
+    }
+
+    @keyframes gradientShift {
+      0% { background-position: 0% 0; }
+      100% { background-position: 300% 0; }
+    }
+
+    .logo { display: flex; align-items: center; gap: 14px; }
+
+    .logo-icon {
+      font-size: 2rem;
+      animation: pulse 2.5s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { filter: drop-shadow(0 0 6px var(--red)); }
+      50% { filter: drop-shadow(0 0 16px var(--red)); }
+    }
+
+    .logo-title {
+      font-family: 'Black Ops One', cursive;
+      font-size: 1.4rem;
+      letter-spacing: 3px;
+      color: #fff;
+      text-shadow: 0 0 16px rgba(204,34,51,0.5);
+    }
+
+    .logo-sub {
+      font-size: 0.7rem;
+      letter-spacing: 3px;
+      color: #555;
+      margin-top: 2px;
+    }
+
+    .status {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.72rem;
+      letter-spacing: 2px;
+      color: #444;
+    }
+
+    .dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 6px var(--green);
+      animation: blink 2s ease-in-out infinite;
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.2; }
+    }
+
+    /* ── TICKER ── */
+    .ticker {
+      background: #060606;
+      border-bottom: 1px solid #5f0e0e;
+      padding: 6px 0;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+
+    .ticker-inner {
+      display: inline-block;
+      animation: scroll 30s linear infinite;
+      font-size: 0.68rem;
+      letter-spacing: 3px;
+      color: #9b1010;
+    }
+
+    @keyframes scroll {
+      from { transform: translateX(100vw); }
+      to { transform: translateX(-100%); }
+    }
+
+    /* ── LAYOUT ── */
+    .container {
+      max-width: 1080px;
+      margin: 30px auto;
+      padding: 0 24px;
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 16px;
+    }
+
+    .col-span-2 { grid-column: span 2; }
+
+    /* ── CARD ── */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 20px;
+      position: relative;
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      border-radius: 6px 6px 0 0;
+      background: var(--accent, var(--red));
+      opacity: 0.7;
+    }
+
+    .card-product { --accent: var(--yellow); }
+    .card-user    { --accent: #8866ff; }
+    .card-cart    { --accent: var(--green); }
+    .card-order   { --accent: #ff7700; }
+    .card-pay     { --accent: var(--red); }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .card-icon { font-size: 1.2rem; }
+
+    .card h2 {
+      font-family: 'Black Ops One', cursive;
+      font-size: 0.75rem;
+      letter-spacing: 3px;
+      color: var(--accent, var(--red));
+      text-transform: uppercase;
+    }
+
+    /* ── FORM ── */
+    .form-group { margin-bottom: 10px; }
+
+    label {
+      display: block;
+      font-size: 0.68rem;
+      letter-spacing: 1px;
+      color: #555;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+      font-weight: 600;
+    }
+
+    input {
+      width: 100%;
+      padding: 8px 10px;
+      background: #0a0a0a;
+      border: 1px solid #1e1e1e;
+      border-radius: 4px;
+      color: #ccc;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.85rem;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+
+    input:focus { border-color: var(--accent, var(--red)); }
+    input::placeholder { color: #2a2a2a; }
+
+    /* ── BUTTON ── */
+    button {
+      width: 100%;
+      padding: 9px;
+      background: transparent;
+      color: var(--accent, var(--red));
+      border: 1px solid var(--accent, var(--red));
+      border-radius: 4px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+      margin-top: 8px;
+    }
+
+    button:hover {
+      background: var(--accent, var(--red));
+      color: #000;
+    }
+
+    button.ghost {
+      color: #444;
+      border-color: #222;
+      margin-top: 6px;
+    }
+
+    button.ghost:hover { background: #1a1a1a; color: #aaa; }
+
+    /* ── RESPONSE ── */
+    .response {
+      margin-top: 10px;
+      padding: 10px;
+      background: #060606;
+      border-left: 2px solid #1a1a1a;
+      border-radius: 0 4px 4px 0;
+      font-size: 0.72rem;
+      color: #333;
+      white-space: pre-wrap;
+      word-break: break-all;
+      max-height: 140px;
+      overflow-y: auto;
+      display: none;
+      font-family: 'Courier New', monospace;
+      line-height: 1.5;
+    }
+
+    .response.visible  { display: block; }
+    .response.success  { border-left-color: var(--green); color: #1a6640; }
+    .response.error    { border-left-color: var(--red); color: #882233; }
+
+    /* ── DIVIDER ── */
+    .divider {
+      border: none;
+      border-top: 1px solid #181818;
+      margin: 14px 0;
+    }
+
+    /* ── STRIPE BOX ── */
+    .url-box {
+      margin-top: 12px;
+      padding: 12px;
+      background: #060606;
+      border: 1px solid #1a3322;
+      border-radius: 4px;
+      display: none;
+    }
+
+    .url-box.visible { display: block; }
+
+    .url-box p {
+      font-size: 0.68rem;
+      letter-spacing: 2px;
+      color: #444;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .url-box a {
+      display: block;
+      text-align: center;
+      padding: 10px;
+      background: var(--green);
+      color: #000;
+      border-radius: 4px;
+      text-decoration: none;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      transition: opacity 0.2s;
+    }
+
+    .url-box a:hover { opacity: 0.8; }
+
+    ::-webkit-scrollbar { width: 3px; }
+    ::-webkit-scrollbar-track { background: #060606; }
+    ::-webkit-scrollbar-thumb { background: #222; border-radius: 2px; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    <div class="logo-icon">💣</div>
+    <div>
+      <div class="logo-title">BLACK MARKET INC.</div>
+      <div class="logo-sub">Solutions douteuses depuis 1998</div>
+    </div>
+  </div>
+  <div class="status">
+    <div class="dot"></div>
+    SYSTÈME OPÉRATIONNEL
+  </div>
+</header>
+
+<div class="ticker">
+  <span class="ticker-inner">
+    ▸ CHATS SILENCIEUX — QUALITÉ OPÉRATIONNELLE &nbsp;&nbsp;&nbsp;
+    ▸ CHARS D'ASSAUT : LIVRAISON 72H &nbsp;&nbsp;&nbsp;
+    ▸ BONBONS SCHTROUMPF : EFFETS NON DOCUMENTÉS &nbsp;&nbsp;&nbsp;
+    ▸ FOUINES DRESSÉES : STOCK LIMITÉ &nbsp;&nbsp;&nbsp;
+    ▸ SATISFACTION CLIENT : 94% — LES 6% RESTANTS N'ONT PAS PU RÉPONDRE &nbsp;&nbsp;&nbsp;
+  </span>
+</div>
+
+<div class="container">
+
+  <!-- USER -->
+  <div class="card card-user">
+    <div class="card-header">
+      <span class="card-icon">👤</span>
+      <h2>Créer un utilisateur</h2>
+    </div>
+    <div class="form-group">
+      <label>Nom</label>
+      <input id="u-name" placeholder="John Doe" />
+    </div>
+    <button onclick="createUser()">Enregistrer</button>
+    <div class="response" id="res-user"></div>
+  </div>
+
+  <!-- PRODUIT -->
+  <div class="card card-product col-span-2">
+    <div class="card-header">
+      <span class="card-icon">🪖</span>
+      <h2>Nouveau produit</h2>
+    </div>
+    <div style="display:grid; grid-template-columns:1fr 1fr 1fr 1fr; gap:10px;">
+      <div class="form-group">
+        <label>Nom</label>
+        <input id="p-name" placeholder="Chat sniper mk.II" />
+      </div>
+      <div class="form-group">
+        <label>Prix (centimes)</label>
+        <input id="p-price" type="number" placeholder="2500" />
+      </div>
+      <div class="form-group">
+        <label>Stock</label>
+        <input id="p-stock" type="number" placeholder="10" />
+      </div>
+      <div class="form-group">
+        <label>Stripe Price ID</label>
+        <input id="p-stripe" placeholder="price_xxx" />
+      </div>
+    </div>
+    <button onclick="createProduct()">Enregistrer le produit</button>
+    <div class="response" id="res-product"></div>
+    <hr class="divider" />
+    <div class="form-group">
+      <label>Product ID</label>
+      <input id="ps-id" type="number" placeholder="1" />
+    </div>
+    <div class="form-group">
+      <label>Nouveau stock</label>
+      <input id="ps-stock" type="number" placeholder="10" />
+    </div>
+      <button onclick="updateStock()">Modifier le stock</button>
+    <div class="response" id="res-stock"></div>
+    </div>
+
+  <!-- PANIER -->
+  <div class="card card-cart">
+    <div class="card-header">
+      <span class="card-icon">🐱</span>
+      <h2>Panier</h2>
+    </div>
+    <div class="form-group">
+      <label>User ID</label>
+      <input id="c-userId" type="number" placeholder="1" />
+    </div>
+    <button onclick="createCart()">Créer un panier</button>
+    <div class="response" id="res-cart"></div>
+
+    <hr class="divider" />
+
+    <div class="form-group">
+      <label>Cart ID (total)</label>
+      <input id="t-cartId" type="number" placeholder="1" />
+    </div>
+    <button class="ghost" onclick="getTotal()">Voir le total</button>
+    <div class="response" id="res-total"></div>
+  </div>
+
+  <!-- AJOUTER ITEM -->
+  <div class="card card-cart">
+    <div class="card-header">
+      <span class="card-icon">➕</span>
+      <h2>Ajouter un article</h2>
+    </div>
+    <div class="form-group">
+      <label>Cart ID</label>
+      <input id="ai-cartId" type="number" placeholder="1" />
+    </div>
+    <div class="form-group">
+      <label>Product ID</label>
+      <input id="ai-productId" type="number" placeholder="1" />
+    </div>
+    <div class="form-group">
+      <label>Quantité</label>
+      <input id="ai-qty" type="number" placeholder="1" />
+    </div>
+    <button onclick="addItem()">Ajouter au panier</button>
+    <div class="response" id="res-additem"></div>
+  </div>
+
+  <!-- COMMANDE -->
+  <div class="card card-order">
+    <div class="card-header">
+      <span class="card-icon">🎖️</span>
+      <h2>Commande</h2>
+    </div>
+    <div class="form-group">
+      <label>User ID</label>
+      <input id="o-userId" type="number" placeholder="1" />
+    </div>
+    <div class="form-group">
+      <label>Cart ID</label>
+      <input id="o-cartId" type="number" placeholder="1" />
+    </div>
+    <button onclick="createOrder()">Créer la commande</button>
+    <div class="response" id="res-order"></div>
+  </div>
+
+  <!-- PAIEMENT -->
+  <div class="card card-pay col-span-2">
+    <div class="card-header">
+      <span class="card-icon">💳</span>
+      <h2>Paiement Stripe</h2>
+    </div>
+    <div class="form-group" style="max-width:200px;">
+      <label>Order ID</label>
+      <input id="pay-orderId" type="number" placeholder="1" />
+    </div>
+    <button onclick="checkout()" style="max-width:200px;">Initier le paiement</button>
+    <div class="response" id="res-pay"></div>
+    <div class="url-box" id="stripe-url-box">
+      <p>Session active — procéder au paiement</p>
+      <a id="stripe-link" href="#" target="_blank">Accéder au portail Stripe</a>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  const API = 'http://localhost:3000';
+
+  async function call(method, path, body, resId) {
+    const el = document.getElementById(resId);
+    el.className = 'response visible';
+    el.textContent = 'chargement...';
+    try {
+      const opts = { method, headers: { 'Content-Type': 'application/json' } };
+      if (body) opts.body = JSON.stringify(body);
+      const r = await fetch(API + path, opts);
+      const data = await r.json();
+      el.textContent = JSON.stringify(data, null, 2);
+      el.className = r.ok ? 'response visible success' : 'response visible error';
+      return data;
+    } catch (e) {
+      el.textContent = 'ERREUR RÉSEAU : ' + e.message;
+      el.className = 'response visible error';
+    }
+  }
+
+  async function createUser() {
+    await call('POST', '/user', {
+      name: document.getElementById('u-name').value,
+    }, 'res-user');
+  }
+
+  async function createProduct() {
+    await call('POST', '/product', {
+      name: document.getElementById('p-name').value,
+      price: Number(document.getElementById('p-price').value),
+      stock: Number(document.getElementById('p-stock').value),
+      stripePriceId: document.getElementById('p-stripe').value,
+    }, 'res-product');
+  }
+
+  async function updateStock() {
+    const id = document.getElementById('ps-id').value;
+      await call('PATCH', `/product/${id}`, {
+      quantity: Number(document.getElementById('ps-stock').value),
+    }, 'res-stock');
+  }
+
+  async function createCart() {
+    await call('POST', '/cart', {
+      userId: Number(document.getElementById('c-userId').value),
+    }, 'res-cart');
+  }
+
+  async function addItem() {
+    await call('POST', '/cart/add-item', {
+      cartId: Number(document.getElementById('ai-cartId').value),
+      productId: Number(document.getElementById('ai-productId').value),
+      quantity: Number(document.getElementById('ai-qty').value),
+    }, 'res-additem');
+  }
+
+  async function getTotal() {
+    const id = document.getElementById('t-cartId').value;
+    await call('GET', `/cart/${id}/total`, null, 'res-total');
+  }
+
+  async function createOrder() {
+    const data = await call('POST', '/order', {
+    userId: Number(document.getElementById('o-userId').value),
+    cartId: Number(document.getElementById('o-cartId').value),
+  }, 'res-order');
+
+  // Auto-remplir le champ Order ID du paiement
+  if (data && data.id) {
+    document.getElementById('pay-orderId').value = data.id;
+  }
+}
+
+  async function checkout() {
+    const id = document.getElementById('pay-orderId').value;
+    const data = await call('POST', `/payments/checkout/${id}`, null, 'res-pay');
+    if (data && data.url) {
+      document.getElementById('stripe-link').href = data.url;
+      document.getElementById('stripe-url-box').className = 'url-box visible';
+    }
+  }
+</script>
+
+</body>
+</html>
